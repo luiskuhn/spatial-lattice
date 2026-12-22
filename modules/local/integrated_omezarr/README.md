@@ -22,6 +22,6 @@ Source OME XML, marker names, checksums, software versions, native transforms an
 - `integrated_omezarr_mqc.json`: scene read-back and grid-validation results for MultiQC.
 - Software-version topic entry.
 
-There is currently no SpatialData output. Full-data H&E segmentation/moving-mask tests and future spatial-object support are tracked in the [README backlog](../../../README.md#development-backlog).
+There is currently no SpatialData output. Full-data H&E segmentation/moving-mask tests and future spatial-object support are tracked in the [README backlog](../../../README.md#limitations-and-future-work).
 
 See [pipeline output documentation](../../../docs/output.md) for the user-facing artifact layout and validation limits.
