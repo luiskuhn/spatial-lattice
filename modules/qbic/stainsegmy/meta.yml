@@ -24,7 +24,7 @@ input:
         pattern: "*.{tif,tiff,ome.tif,ome.tiff}"
         ontologies:
           - edam: "http://edamontology.org/format_3727"
-          - edam: "http://edamontology.org/format_3591"
+          - edam: "http://edamontology.org/format_3591" 
 
 output:
   hne_seg_mask:
@@ -39,7 +39,7 @@ output:
           pattern: "*.{ome.tif}"
           ontologies:
             - edam: "http://edamontology.org/format_3727"
-
+          
   versions_stainsegmy:
     - - "${task.process}":
           type: string
