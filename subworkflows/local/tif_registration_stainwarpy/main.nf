@@ -13,41 +13,26 @@ workflow TIF_REGISTRATION_STAINWARPY {
     //ch_hne              // channel: [ val(meta), path to .tif ]
     //ch_multiplexed      // channel: [ val(meta), path to .tif ]
     //ch_segmask          // channel: [ val(meta), path to .tif ] (optional)
-    //val_fixed_img       // val: fixed image to use ("multiplexed" or "hne")
-    //val_final_img_sz    // val: final image size to use ("multiplexed" or "hne")
 
     main:
     ch_transformed_segmask = channel.empty()
-    ch_multiplexed_forward = channel.empty()
 
-    ch_segmask = ch_stainwarpy_input.map { meta, multiplx_img, hne_img, seg_mask ->
-        [meta, seg_mask]
+    // MACSima is the fixed image for this integration workflow.
+    // Extract the reference channel from the multiplexed image.
+    ch_multiplexed = ch_stainwarpy_input.map { meta, multiplx_img, hne_img, seg_mask ->
+        [meta, multiplx_img]
     }
+    STAINWARPY_EXTRACTCHANNEL ( ch_multiplexed )
+    ch_multiplexed_single_ch = STAINWARPY_EXTRACTCHANNEL.out.single_ch_image
 
-    if ( params.fixed_img == 'multiplexed') {
-        // get the multiplexed image from the input channel and extract the channel to be registered
-        ch_multiplexed = ch_stainwarpy_input.map { meta, multiplx_img, hne_img, seg_mask ->
-            [meta, multiplx_img]
-        }
-        STAINWARPY_EXTRACTCHANNEL ( ch_multiplexed )
-        ch_multiplexed_single_ch = STAINWARPY_EXTRACTCHANNEL.out.single_ch_image
-
-        // join channels and swap multiplex image with single channel multiplexed
-        ch_register_input = ch_multiplexed_single_ch
+    // Join the extracted reference channel with its matching H&E image.
+    ch_register_input = ch_multiplexed_single_ch
                             .join(ch_stainwarpy_input)
                             .map {
                                 meta, single_ch_img, multiplexed_img, hne_img, seg_mask ->
                                     [meta, single_ch_img, hne_img]
                             }
-        STAINWARPY_REGISTER (ch_register_input )
-
-
-    } else {
-        ch_register_input = ch_stainwarpy_input.map { meta, multiplx_img, hne_img, seg_mask ->
-            [meta, multiplx_img, hne_img]
-        }
-        STAINWARPY_REGISTER (ch_register_input )
-    }
+    STAINWARPY_REGISTER (ch_register_input)
 
 
     // transform segmentation masks if they exist

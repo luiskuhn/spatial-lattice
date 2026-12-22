@@ -35,20 +35,6 @@ workflow SPATIALLATTICE {
     def ch_multiqc_files = channel.empty()
 
 
-    // Prototype integration has one backend and a complete reference/moving pair.
-    if (params.project)
-        error 'The integrated prototype currently requires a per-ROI samplesheet (project mode has no H&E pairing)'
-    if (!params.integrated_omezarr)
-        error 'BUILD_INTEGRATED_OMEZARR is required in the integrated prototype'
-    if (!(params.registration_backend in ['stainwarpy', 'rami2d']))
-        error 'registration_backend must be stainwarpy or rami2d'
-    if (params.stainwarpy || params.rami2d)
-        error 'Replace legacy --stainwarpy/--rami2d flags with --registration_backend stainwarpy|rami2d'
-    if (params.fixed_img != 'multiplexed' || params.final_sz != 'multiplexed')
-        error 'The prototype uses the MACSima image as the fixed and final reference grid'
-    if (params.segmentation != 'cellpose3')
-        error 'The integrated prototype currently requires --segmentation cellpose3'
-
     ch_input = ch_samplesheet.multiMap { meta, macsima, hne ->
         macsima: [meta, macsima]
         hne: [meta, hne]

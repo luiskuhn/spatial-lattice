@@ -6,7 +6,7 @@
 
 ## Inputs and processing
 
-- One stitched MACSima reference image, its Cellpose 3 mask and marker sheet.
+- One stitched MACSima reference image, its selected segmentation mask and marker sheet.
 - Native H&E for calibration/provenance, registered H&E and an optional already-transformed H&E mask.
 - Native transformation assets and metrics from either Stainwarpy or RAMI2D.
 
@@ -24,4 +24,4 @@ Source OME XML, marker names, checksums, software versions, native transforms an
 
 There is currently no SpatialData output. Full-data H&E segmentation/moving-mask tests and future spatial-object support are tracked in the [README backlog](../../../README.md#development-backlog).
 
-See the [integration guide](../../../docs/integrated_omezarr.md) for artifact layout, container setup, calibration and viewing, and [prototype tests](../../../tests/prototype/README.md) for validation commands.
+See [pipeline output documentation](../../../docs/output.md) for the user-facing artifact layout and validation limits.

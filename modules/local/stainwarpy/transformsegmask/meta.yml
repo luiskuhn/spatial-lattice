@@ -62,14 +62,6 @@ input:
         description: Transformation map file
         pattern: "*.npy"
         ontologies: []
-  - fixed_img:
-      type: string
-      description: Which image to use as fixed image for registration. Options - 'hne' or 'multiplexed'
-      ontologies: []
-  - final_sz:
-      type: string
-      description: In which pixel size to output the registered image and segmentation mask. Options - 'hne' or 'multiplexed'
-      ontologies: []
 
 output:
   transformed_seg_mask:

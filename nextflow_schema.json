@@ -25,13 +25,6 @@
                     "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 2 columns, and a header row. See [usage docs](https://nf-co.re/spatiallattice/usage#samplesheet-input).",
                     "fa_icon": "fas fa-file-csv"
                 },
-                "project": {
-                    "type": "boolean",
-                    "description": "Set to true to run processing steps on a full project or study with multiple experiments and ROIs. Use when providing the samplesheet for a ful project or study.",
-                    "fa_icon": "fas fa-project-diagram",
-                    "default": false,
-                    "help_text": "Enable this option if you are providing a samplesheet for a full project or study with multiple experiments and ROIs. See the example samplesheet_project."
-                },
                 "illumination_correction": {
                     "type": "boolean",
                     "description": "Give this flag to apply illumination correction to all tiles, the illumination profiles are calculated with basicpy.",
@@ -83,11 +76,11 @@
                 },
                 "segmentation": {
                     "type": "string",
-                    "description": "Segmentation method; the integrated prototype currently requires cellpose3.",
+                    "description": "Segmentation method(s) to run on the MACSima mosaic.",
                     "fa_icon": "fas fa-project-diagram",
                     "default": "cellpose3",
-                    "pattern": "^((cellpose3|cellpose4|mesmer)(,(cellpose3|cellpose4|mesmer))*)?$",
-                    "help_text": "Cellpose 3 runs on the stitched image, or on the background-subtracted image when enabled. The reusable segmentation subworkflow retains its other methods, but the integrated prototype requires one Cellpose 3 mask."
+                    "pattern": "^(cellpose3|cellpose4|mesmer)$",
+                    "help_text": "Select one segmentation method. The selected method provides the labels included in the integrated OME-Zarr artifact."
                 },
                 "cellpose3_pretrained_model": {
                     "type": "string",
@@ -203,47 +196,6 @@
                     "fa_icon": "fas fa-project-diagram",
                     "help_text": "0-based channel index of the membrane marker in the multichannel image. Required for `whole-cell` or `both` compartments."
                 },
-                "integrated_omezarr": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Required integrated OME-Zarr output in this prototype."
-                },
-                "stainwarpy": {
-                    "type": "boolean",
-                    "description": "Legacy flag; use registration_backend instead.",
-                    "fa_icon": "fas fa-arrows-alt",
-                    "default": false,
-                    "help_text": "Enable this option to run the optional StainWarPy registration step. This registers the H&E image to the immunofluorescence image using stainwarpy.",
-                    "hidden": true
-                },
-                "fixed_img": {
-                    "type": "string",
-                    "description": "Fixed image frame; the integrated prototype uses multiplexed MACSima.",
-                    "fa_icon": "fas fa-arrows-alt",
-                    "default": "multiplexed",
-                    "help_text": "0-based index of the channel of the fixed image to be used for registration. If a string is given (h, e or d) it converts the H&E image into Hematoxylin, Eosin or DAB.",
-                    "enum": [
-                        "multiplexed"
-                    ]
-                },
-                "final_sz": {
-                    "type": "string",
-                    "description": "Output grid; the integrated prototype uses multiplexed MACSima.",
-                    "fa_icon": "fas fa-arrows-alt",
-                    "default": "multiplexed",
-                    "help_text": "Image resolution in micrometers (microns per pixel) to be used for applying the registration scheme. Should be at least 2-3 times smaller than the registration feature size.",
-                    "enum": [
-                        "multiplexed"
-                    ]
-                },
-                "rami2d": {
-                    "type": "boolean",
-                    "description": "Legacy flag; use registration_backend instead.",
-                    "fa_icon": "fas fa-arrows-alt",
-                    "default": false,
-                    "help_text": "Enable this option to run the optional RAMI2D registration step. This registers the H&E image to the immunofluorescence image using rami2d-register.",
-                    "hidden": true
-                },
                 "rami2d_mpp_fix": {
                     "type": [
                         "number",
@@ -291,40 +243,6 @@
                     "default": null,
                     "help_text": "Image resolution in micrometers (microns per pixel) to be used for applying the registration scheme. Should be at least 2-3 times smaller than the registration feature size."
                 },
-                "rami2d_transform": {
-                    "type": "boolean",
-                    "description": "Legacy wrapper parameter; not used by the new spatial integration subworkflow.",
-                    "fa_icon": "fas fa-arrows-alt",
-                    "default": false,
-                    "help_text": "Enable this option to run the optional RAMI2D transform step. This applies the transformation maps produced by rami2d-register to images associated with the moving image using rami2d-transform.",
-                    "hidden": true
-                },
-                "rami2d_transform_input": {
-                    "type": "string",
-                    "format": "file-path",
-                    "description": "Legacy wrapper parameter; not used by the new spatial integration subworkflow.",
-                    "fa_icon": "fas fa-arrows-alt",
-                    "default": null,
-                    "help_text": "Path to the image to be transformed by rami2d-transform.",
-                    "hidden": true
-                },
-                "rami2d_transform_mpp": {
-                    "type": "number",
-                    "description": "Legacy wrapper parameter; not used by the new spatial integration subworkflow.",
-                    "fa_icon": "fas fa-arrows-alt",
-                    "default": null,
-                    "help_text": "Pixel size in micrometers (microns per pixel) of the image to be transformed.",
-                    "hidden": true
-                },
-                "rami2d_transform_tdir": {
-                    "type": "string",
-                    "format": "directory-path",
-                    "description": "Legacy wrapper parameter; not used by the new spatial integration subworkflow.",
-                    "fa_icon": "fas fa-arrows-alt",
-                    "default": null,
-                    "help_text": "Path to the folder containing the transformation map files (.txt) produced by rami2d-register.",
-                    "hidden": true
-                },
                 "outdir": {
                     "type": "string",
                     "format": "directory-path",
@@ -350,7 +268,7 @@
                         "rami2d"
                     ],
                     "default": "stainwarpy",
-                    "description": "Spatial integration backend; both write the common reference-grid result."
+                    "description": "Registration backend used to align H&E to the MACSima reference image."
                 },
                 "rami2d_mpp_key": {
                     "type": "number",

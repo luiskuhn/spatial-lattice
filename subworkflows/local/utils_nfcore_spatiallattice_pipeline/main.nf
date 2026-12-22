@@ -106,27 +106,16 @@ workflow PIPELINE_INITIALISATION {
     //
     // Create channel from input file provided through params.input
     //
-    if (params.project){
-        channel
-            .fromList(samplesheetToList(input, "${projectDir}/assets/schema_input_project.json"))
-            .map { meta, macsima_project, hne_project ->
-                [ meta, file(macsima_project, checkIfExists: true), hne_project]
-            }
-            .set { ch_samplesheet }
-    }
-    else {
-        channel
-            .fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
-            .map { meta, raw_images, hne ->
-                // meta already holds experiment, rack, well, roi from the schema.
-                // Add an id (samplesheetToList does not create one for you).
-                def identity = [meta.experiment, meta.sample, meta.rack, meta.well, meta.roi]
-                def new_meta = meta + [ id: identity.collect { "${it.size()}-${it}" }.join('_') ]
-                [ new_meta, file(raw_images, checkIfExists: true), hne]
-            }
-            .set { ch_samplesheet }
-
-    }
+    channel
+        .fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
+        .map { meta, raw_images, hne ->
+            // meta already holds experiment, rack, well, roi from the schema.
+            // Add an id (samplesheetToList does not create one for you).
+            def identity = [meta.experiment, meta.sample, meta.rack, meta.well, meta.roi]
+            def new_meta = meta + [ id: identity.collect { "${it.size()}-${it}" }.join('_') ]
+            [ new_meta, file(raw_images, checkIfExists: true), hne]
+        }
+        .set { ch_samplesheet }
 
     emit:
     samplesheet = ch_samplesheet

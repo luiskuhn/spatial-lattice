@@ -25,8 +25,6 @@ process STAINWARPY_TRANSFORMSEGMASK {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
-    def fixed_img = params.fixed_img ?: 'multiplexed'
-    def final_sz = params.final_sz ?: 'multiplexed'
     """
     stainwarpy \\
         transform-seg-mask \\
@@ -35,8 +33,8 @@ process STAINWARPY_TRANSFORMSEGMASK {
         ${hne_img} \\
         . \\
         ${tform_map} \\
-        ${fixed_img} \\
-        ${final_sz} \\
+        multiplexed \\
+        multiplexed \\
         ${args}
 
     mv transformed_segmentation_mask.ome.tif ${prefix}_transformed_segmentation_mask.ome.tif
