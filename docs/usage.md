@@ -1,4 +1,4 @@
-> Development branch: for the integrated prototype, use the [current README](../README.md), [implementation notes](prototype_subworkflows.md) and [OME-Zarr output guide](integrated_omezarr.md). Legacy options described below may not apply to this entry point.
+> For current pipeline functionality and example commands, see the [README](../README.md). OME-Zarr layout and validation limits are described in [output documentation](output.md).
 
 # nf-core/spatiallattice: Usage
 
@@ -260,4 +260,4 @@ NXF_OPTS='-Xms1g -Xmx4g'
 
 ## Integrated OME-Zarr
 
-See the [integration guide](integrated_omezarr.md) for setup, output layout, coordinate conventions, validation and limitations. Artifacts are published under `integrated/<acquisition_id>.ome.zarr`.
+See the [output documentation](output.md) for the artifact layout and validation limits. Artifacts are published under `integrated/<acquisition_id>.ome.zarr`.
