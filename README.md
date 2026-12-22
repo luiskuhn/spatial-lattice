@@ -121,8 +121,6 @@ The backend workflow names are now `SPATIAL_REGISTRATION_STAINWARPY` and `SPATIA
 
 Under `--outdir`, `integrated/<acquisition_id>.ome.zarr` contains MACSima, its Cellpose labels, registered H&E, optional transformed moving labels, physical calibration, RFC-5 transformations and native provenance. Each store includes `macsima`, `macsima/labels/cellpose`, `hne_registered` and, when present, `hne_registered/labels/segmentation`. The MultiQC report is written under `multiqc/`, and run reports/parameters under `pipeline_info/`. See [output.md](docs/output.md).
 
-The three subworkflows are implemented and tested on synthetic and tissue-derived examples. Workflow wiring tests cover two ROIs and both backends. Both backends have also completed on the original full MACSima ROI and H&E on solidfox (2026-11-17), with H&E segmentation disabled. RAMI2D used a verified lossless RGB-layout copy of the H&E input. Full-data moving-mask validation remains pending. Successful execution and valid metadata do not establish biological registration accuracy.
-
 ## Limitations and future work
 
 - Full-data comparisons used `stainsegmy: false`; H&E segmentation and transformed moving-mask validation remain pending.
