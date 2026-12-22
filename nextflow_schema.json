@@ -36,7 +36,7 @@
                     "type": "boolean",
                     "description": "Give this flag to extract only the set of images with the highest exposure time.",
                     "fa_icon": "fas fa-exclamation-triangle",
-                    "default": false,
+                    "default": true,
                     "help_text": "Enable this option to extract only the set of images with the highest exposure time. All downstream processing steps will use only the high exposure images."
                 },
                 "remove_reference_marker": {
@@ -121,7 +121,6 @@
                     "type": "number",
                     "description": "Cellpose second channel to use for cell segmentation.",
                     "fa_icon": "fas fa-project-diagram",
-                    "default": null,
                     "help_text": "Specify the Cellpose second channel to use for cell segmentation. This is the channel index of the second image to use for segmentation. The default is null, which means that no second channel will be used."
                 },
                 "cellpose3_flow_threshold": {
@@ -240,7 +239,6 @@
                     "type": "number",
                     "description": "Image resolution in micrometers to be used for applying the registration scheme.",
                     "fa_icon": "fas fa-arrows-alt",
-                    "default": null,
                     "help_text": "Image resolution in micrometers (microns per pixel) to be used for applying the registration scheme. Should be at least 2-3 times smaller than the registration feature size."
                 },
                 "outdir": {
