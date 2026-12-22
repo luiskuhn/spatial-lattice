@@ -39,14 +39,6 @@ input:
         ontologies:
           - edam: "http://edamontology.org/format_3727"
           - edam: "http://edamontology.org/format_3591"
-  - fixed_img:
-      type: string
-      description: Which image to use as fixed image for registration. Options - 'hne' or 'multiplexed'
-      ontologies: []
-  - final_sz:
-      type: string
-      description: In which pixel size to output the registered image and segmentation mask. Options - 'hne' or 'multiplexed'
-      ontologies: []
 
 output:
   reg_image:

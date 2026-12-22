@@ -1,3 +1,5 @@
+> For current pipeline functionality and example commands, see the [README](../README.md). OME-Zarr layout and validation limits are described in [output documentation](output.md).
+
 # nf-core/spatiallattice: Usage
 
 ## :warning: Please read this documentation on the nf-core website: [https://nf-co.re/spatiallattice/usage](https://nf-co.re/spatiallattice/usage)
@@ -255,3 +257,7 @@ We recommend adding the following line to your environment to limit this (typica
 ```bash
 NXF_OPTS='-Xms1g -Xmx4g'
 ```
+
+## Integrated OME-Zarr
+
+See the [output documentation](output.md) for the artifact layout and validation limits. Artifacts are published under `integrated/<acquisition_id>.ome.zarr`.

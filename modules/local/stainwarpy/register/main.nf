@@ -20,8 +20,6 @@ process STAINWARPY_REGISTER {
     task.ext.when == null || task.ext.when
 
     script:
-    def fixed_img = params.fixed_img ?: 'multiplexed'
-    def final_sz = params.final_sz ?: 'multiplexed'
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
 
@@ -31,8 +29,8 @@ process STAINWARPY_REGISTER {
         ${multiplx_img} \\
         ${hne_img} \\
         . \\
-        ${fixed_img} \\
-        ${final_sz} \\
+        multiplexed \\
+        multiplexed \\
         ${args}
 
     mv 0_final_channel_image.ome.tif ${prefix}_transformed_image.ome.tif
