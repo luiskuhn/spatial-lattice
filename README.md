@@ -6,7 +6,7 @@
 </h1>
 [![Open in GitHub Codespaces](https://img.shields.io/badge/Open_In_GitHub_Codespaces-black?labelColor=grey&logo=github)](https://github.com/codespaces/new/nf-core/spatiallattice)
 [![GitHub Actions CI Status](https://github.com/nf-core/spatiallattice/actions/workflows/nf-test.yml/badge.svg)](https://github.com/nf-core/spatiallattice/actions/workflows/nf-test.yml)
-[![GitHub Actions Linting Status](https://github.com/nf-core/spatiallattice/actions/workflows/linting.yml/badge.svg)](https://github.com/nf-core/spatiallattice/actions/workflows/linting.yml)[![AWS CI](https://img.shields.io/badge/CI%20tests-full%20size-FF9900?labelColor=000000&logo=Amazon%20AWS)](https://nf-co.re/spatiallattice/results)[![Cite with Zenodo](http://img.shields.io/badge/DOI-10.5281/zenodo.XXXXXXX-1073c8?labelColor=000000)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![GitHub Actions Linting Status](https://github.com/nf-core/spatiallattice/actions/workflows/linting.yml/badge.svg)](https://github.com/nf-core/spatiallattice/actions/workflows/linting.yml)
 [![nf-test](https://img.shields.io/badge/unit_tests-nf--test-337ab7.svg)](https://www.nf-test.com)
 
 [![Nextflow](https://img.shields.io/badge/version-%E2%89%A525.10.4-green?style=flat&logo=nextflow&logoColor=white&color=%230DC09D&link=https%3A%2F%2Fnextflow.io)](https://www.nextflow.io/)
@@ -15,11 +15,6 @@
 [![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
 
 ## Introduction
-
-[![Open in GitHub Codespaces](https://img.shields.io/badge/Open_In_GitHub_Codespaces-black?labelColor=grey&logo=github)](https://github.com/codespaces/new/nf-core/spatiallattice)
-[![GitHub Actions CI Status](https://github.com/nf-core/spatiallattice/actions/workflows/nf-test.yml/badge.svg)](https://github.com/nf-core/spatiallattice/actions/workflows/nf-test.yml)
-[![GitHub Actions Linting Status](https://github.com/nf-core/spatiallattice/actions/workflows/linting.yml/badge.svg)](https://github.com/nf-core/spatiallattice/actions/workflows/linting.yml)
-[![nf-test](https://img.shields.io/badge/unit_tests-nf--test-337ab7.svg)](https://www.nf-test.com)
 
 **qbic-pipelines/spatial-lattice** is a [Nextflow](https://www.nextflow.io/) pipeline for integrating multiplexed MACSima imaging with hematoxylin and eosin (H&E) histology. It organizes acquisition cycles, stitches and aligns tiles, segments the fluorescence mosaic, and registers H&E to the MACSima frame using either Stainwarpy or RAMI2D. Its modular organization separates acquisition processing, spatial registration and artifact export, so new modalities and registration tools can be introduced without redesigning the downstream integration interface. MACSima processing draws on tools from the [MCMICRO ecosystem](https://mcmicro.org/).
 
@@ -45,7 +40,7 @@ The main output is one calibrated, multiscale **OME-Zarr** artifact per acquisit
 3. **H&E segmentation — `STAINSEGMY` (optional)**
    - Segment the native H&E image when `--stainsegmy` is enabled.
    - Forward its mask with the H&E image to the selected registration backend. Without it, registration and export proceed without a moving-image mask.
-   - Full-data testing of this route and its transformed masks remains outstanding; see the [annotation backlog](#todo-h-e-segmentation-and-spatial-annotation-transformations).
+   - Full-data testing of this route and its transformed masks remains outstanding; see the [limitations and future work](#limitations-and-future-work).
 
 4. **Spatial Registration**
    - Select one backend; both use MACSima as the fixed image and final output grid.
