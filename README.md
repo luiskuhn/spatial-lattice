@@ -5,7 +5,6 @@
   </picture>
 </h1>
 
-This is the `luiskuhn/spatial-lattice` development fork, built from an nf-core template. It is not an officially released nf-core pipeline.
 
 ## Introduction
 
