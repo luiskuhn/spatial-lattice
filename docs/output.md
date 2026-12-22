@@ -60,7 +60,7 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 
 </details>
 
-[BackSub](https://github.com/SchapiroLabor/Background_subtraction) performs pixel-by-pixel channel subtraction to remove background signal from the stitched and registered images. This step is optional and only runs when `--background_subtraction` is set (enabled by default).
+[BackSub](https://github.com/SchapiroLabor/Background_subtraction) performs pixel-by-pixel channel subtraction to remove background signal from the stitched and registered images. This step is optional and only runs when `--background_subtraction` is enabled (disabled by default).
 
 ### MACSima segmentation
 
