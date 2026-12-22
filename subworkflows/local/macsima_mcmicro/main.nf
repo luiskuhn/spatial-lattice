@@ -1,4 +1,4 @@
-include { MCSTAGING_MACSIMA2MC } from '../../../modules/nf-core/mcstaging/macsima2mc/main'
+include { MCSTAGING_MACSIMA2MC } from '../../../modules/local/macsima2mc/main'
 include { ASHLAR } from '../../../modules/nf-core/ashlar/main'
 include { BACKSUB } from '../../../modules/nf-core/backsub/main'
 include { MACSIMA_SEGMENTATION } from '../macsima_segmentation/main'
