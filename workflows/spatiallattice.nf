@@ -41,6 +41,8 @@ workflow SPATIALLATTICE {
     }
 
     MACSIMA_MCMICRO(ch_input.macsima)
+    
+    // H&E segmentation
     if (params.stainsegmy) {
         STAINSEGMY(ch_input.hne)
     }
